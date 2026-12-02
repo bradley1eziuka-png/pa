@@ -1,0 +1,3 @@
+# Crawling disabled (seo.siteUrl is empty). Set seo.siteUrl and deploy to production to enable indexing.
+User-agent: *
+Disallow: /

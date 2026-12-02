@@ -1,0 +1,77 @@
+{
+  "business": {
+    "name": "Painting P.A.",
+    "shortName": "Painting P.A.",
+    "legalName": "Painting P-A LLC",
+    "owner": "Quinzale Taylor",
+    "foundedYear": "2022",
+    "phone": "(412) 758-5021",
+    "email": "quintaylor3@gmail.com",
+    "address": {
+      "street": "",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "zip": ""
+    },
+    "serviceAreas": ["Pittsburgh, PA", "Allegheny County, PA"],
+    "hours": [
+      {
+        "days": "Monday–Friday",
+        "hours": "8:00 AM–5:00 PM"
+      }
+    ],
+    "schemaHours": [
+      {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ],
+    "social": {
+      "facebook": "https://www.facebook.com/TopNotch3/reels/",
+      "instagram": "https://www.instagram.com/quinzaletaylor",
+      "google": "",
+      "yelp": "",
+      "nextdoor": "",
+      "youtube": ""
+    }
+  },
+  "branding": {
+    "logo": {
+      "src": "/images/brand/painting-pa-logo.png",
+      "lightSrc": "/images/brand/painting-pa-logo-light.png",
+      "alt": "Painting P.A. logo"
+    },
+    "favicon": "/favicon.ico",
+    "colors": {},
+    "images": {}
+  },
+  "services": {
+    "enabled": ["commercial", "residential", "interior", "exterior"],
+    "overrides": {}
+  },
+  "content": {
+    "hero": {
+      "eyebrow": "Pittsburgh, PA & Allegheny County",
+      "headline": "Professional Residential & Commercial Painting in Pittsburgh, PA",
+      "tagline": "Quality Painting. Done Right the First Time.",
+      "subheadline": "Painting P.A. provides expert interior and exterior painting throughout Pittsburgh and Allegheny County. With over 10 years of experience, we deliver meticulous preparation, clean finishes, and professional craftsmanship at a fair price."
+    },
+    "about": {},
+    "finalCta": {},
+    "testimonials": []
+  },
+  "seo": {
+    "siteUrl": "",
+    "title": "Painting Contractors in Pittsburgh, PA | Painting P.A.",
+    "description": "Painting P.A. provides professional residential and commercial painting in Pittsburgh and Allegheny County. Insured, MBE certified, and offering free estimates.",
+    "ogImage": "/og-image.jpg",
+    "locale": "en_US"
+  },
+  "form": {
+    "provider": "demo",
+    "formspreeId": "",
+    "webhookUrl": "",
+    "showDemoNotice": false
+  }
+}
