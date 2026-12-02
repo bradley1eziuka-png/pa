@@ -13,13 +13,6 @@ if (cfg.business.name === "Your Painting Company")
   problems.push("business.name is still the placeholder");
 if (cfg.business.phone === "(555) 555-0100")
   problems.push("business.phone is still the placeholder");
-if (cfg.form.provider === "formspree" && !cfg.form.formspreeId)
-  problems.push("form.provider is formspree but formspreeId is empty");
-if (cfg.form.provider === "ghl-webhook" && !cfg.form.webhookUrl)
-  problems.push("form.provider is ghl-webhook but webhookUrl is empty");
-
-if (cfg.form.provider === "demo")
-  notes.push("LAUNCH BLOCKER: form.provider is 'demo' — estimate requests are NOT delivered");
 if (!cfg.seo.siteUrl)
   notes.push("LAUNCH BLOCKER: seo.siteUrl is empty — site is noindex, no canonicals or sitemap");
 if (!cfg.business.address.zip)

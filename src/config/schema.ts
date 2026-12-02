@@ -136,16 +136,6 @@ export const siteConfigSchema = z.object({
       locale: z.string().default("en_US"),
     })
     .default({}),
-
-  form: z
-    .object({
-      // demo = not connected (never reports success). See README → Estimate form.
-      provider: z.enum(["demo", "formspree", "ghl-webhook"]).default("demo"),
-      formspreeId: optionalText,
-      webhookUrl: optionalText,
-      showDemoNotice: z.boolean().default(true),
-    })
-    .default({}),
 });
 
 export type SiteConfig = z.infer<typeof siteConfigSchema>;

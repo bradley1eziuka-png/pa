@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Info, Phone } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
-import { FORM_IS_DEMO, submitEstimate } from "@/lib/form-submit";
-import { siteConfig } from "@/config";
-import { BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { FORM_ERROR_MESSAGE, FORM_SUCCESS_MESSAGE, submitEstimate } from "@/lib/form-submit";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 
@@ -21,14 +20,11 @@ type Values = {
 const EMPTY: Values = { name: "", phone: "", email: "", service: "", location: "", details: "" };
 
 // Premium white estimate form card. Used in the hero on the homepage.
-// Delivery is handled by src/lib/form-submit.ts (Formspree, GHL webhook, or
-// demo). The success state only appears after the provider confirms receipt.
+// Delivery is handled by src/lib/form-submit.ts (Formspree). The success state only appears after the provider confirms receipt.
 export function EstimateFormCard({ id, className }: { id?: string; className?: string }) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "demo" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [honeypot, setHoneypot] = useState("");
 
   function update<K extends keyof Values>(key: K, value: string) {
@@ -56,8 +52,6 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     if (result.status === "success") {
       setStatus("success");
       setValues(EMPTY);
-    } else if (result.status === "demo") {
-      setStatus("demo");
     } else {
       setStatus("error");
     }
@@ -86,37 +80,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
         </p>
       </div>
 
-      {status === "demo" ? (
-        <div
-          role="status"
-          className="flex flex-col items-center rounded-2xl border border-border bg-secondary/50 px-6 py-10 text-center"
-        >
-          <span className="flex size-16 items-center justify-center rounded-full bg-accent/15 text-gold-text">
-            <Info className="size-8" />
-          </span>
-          <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-primary">
-            Please Call or Email Us
-          </h3>
-          <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            We couldn't send your request online. Please call{" "}
-            <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary underline">
-              {BUSINESS_PHONE}
-            </a>{" "}
-            or email{" "}
-            <a href={`mailto:${BUSINESS_EMAIL}`} className="font-semibold text-primary underline">
-              {BUSINESS_EMAIL}
-            </a>
-            .
-          </p>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="mt-6 text-sm font-semibold text-gold-text hover:underline"
-          >
-            Back to the form
-          </button>
-        </div>
-      ) : status === "success" ? (
+      {status === "success" ? (
         <div className="flex flex-col items-center rounded-2xl border border-border bg-secondary/50 px-6 py-10 text-center">
           <span className="flex size-16 items-center justify-center rounded-full bg-accent/15 text-gold-text">
             <CheckCircle2 className="size-8" />
@@ -125,8 +89,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             Thank You — We'll Be in Touch
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Your estimate request has been received. We'll reach out shortly to learn more about
-            your project.
+            {FORM_SUCCESS_MESSAGE}
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Need to reach us sooner?{" "}
@@ -282,12 +245,8 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
           </button>
 
           {status === "error" && (
-            <p className="text-center text-sm font-medium text-destructive">
-              We couldn't send your request. Please try again or call us at{" "}
-              <a href={BUSINESS_PHONE_TEL} className="underline">
-                {BUSINESS_PHONE}
-              </a>
-              .
+            <p role="alert" className="text-center text-sm font-medium text-destructive">
+              {FORM_ERROR_MESSAGE}
             </p>
           )}
 
@@ -295,11 +254,6 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             Free estimates, no obligation. By submitting, you're asking Painting P.A. to contact you
             about your project by phone or email.
           </p>
-          {FORM_IS_DEMO && siteConfig.form.showDemoNotice && (
-            <p className="text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground/70">
-              Demo mode — form not connected
-            </p>
-          )}
         </form>
       )}
     </div>

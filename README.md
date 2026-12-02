@@ -15,7 +15,7 @@ Config: `src/config/site.config.json` (schema: `src/config/schema.ts`). Copy: `s
 
 ## Before launch
 
-1. Set up form delivery: `form.provider` + `formspreeId` or `webhookUrl` (currently `demo`, nothing is delivered).
+1. Estimate form: submits to Formspree (`FORMSPREE_ENDPOINT` in `src/lib/form-submit.ts`). Confirm the Formspree form is verified and notifications go to the owner.
 2. Buy a domain, set `seo.siteUrl`. Until then the site is `noindex` and robots.txt disallows all.
 3. Confirm photo attribution, the Facebook URL, a ZIP/address display decision, and a valid Google Business Profile URL.
 4. Add a privacy policy / terms (none exist yet).
