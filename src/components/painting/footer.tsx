@@ -165,7 +165,15 @@ export function Footer() {
             © {year} {BUSINESS_LEGAL_NAME}. All rights reserved.
           </p>
           <p className="text-xs text-white/55">
-            {BUSINESS_NAME} · Serving Pittsburgh &amp; Allegheny County, PA
+            {BUSINESS_NAME} · Serving Pittsburgh &amp; Allegheny County, PA ·{" "}
+            <a
+              href="https://getarclo.com"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-2 transition-colors hover:text-white hover:underline"
+            >
+              Website by Arclo
+            </a>
           </p>
         </div>
       </div>
