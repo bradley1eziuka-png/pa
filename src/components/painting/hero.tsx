@@ -18,8 +18,13 @@ export function Hero() {
       className="relative isolate flex min-h-svh items-center overflow-hidden lg:h-svh lg:min-h-[640px]"
     >
       <div className="absolute inset-0 -z-10">
-        {/* Portrait crop of the teal wall and ceiling line for phones and tablets; full photo on desktop. */}
+        {/* Decorative background: phones get a portrait door photo, tablets a portrait crop of the teal wall, desktop the full teal photo. */}
         <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet="/images/entry-doors-green-detail-744.webp"
+            sizes="100vw"
+          />
           <source
             media="(max-width: 1023px)"
             srcSet="/images/hero-teal-bedroom-mobile-480.webp 480w, /images/hero-teal-bedroom-mobile-720.webp 720w"
@@ -31,7 +36,7 @@ export function Hero() {
             sizes="100vw"
             width={hero.width}
             height={hero.height}
-            alt={hero.alt}
+            alt=""
             className="h-full w-full object-cover object-[50%_45%]"
             loading="eager"
             fetchPriority="high"
