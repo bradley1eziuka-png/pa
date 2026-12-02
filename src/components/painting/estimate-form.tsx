@@ -98,8 +98,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             Please Call or Email Us
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            We couldn't send your request online. Please
-            call{" "}
+            We couldn't send your request online. Please call{" "}
             <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary underline">
               {BUSINESS_PHONE}
             </a>{" "}
