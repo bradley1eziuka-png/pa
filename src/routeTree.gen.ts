@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas.index'
+import { Route as ServiceAreasAreaRouteImport } from './routes/service-areas.$area'
 import { Route as ServicesCommercialPaintingRouteImport } from './routes/services.commercial-painting'
 import { Route as ServicesExteriorPaintingRouteImport } from './routes/services.exterior-painting'
 import { Route as ServicesInteriorPaintingRouteImport } from './routes/services.interior-painting'
@@ -18,6 +20,16 @@ import { Route as ServicesResidentialPaintingRouteImport } from './routes/servic
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasIndexRoute = ServiceAreasIndexRouteImport.update({
+  id: '/service-areas/',
+  path: '/service-areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasAreaRoute = ServiceAreasAreaRouteImport.update({
+  id: '/service-areas/$area',
+  path: '/service-areas/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesCommercialPaintingRoute =
@@ -47,56 +59,70 @@ const ServicesResidentialPaintingRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
+  '/service-areas': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/service-areas/$area'
     | '/services/commercial-painting'
     | '/services/exterior-painting'
     | '/services/interior-painting'
     | '/services/residential-painting'
+    | '/service-areas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/service-areas/$area'
     | '/services/commercial-painting'
     | '/services/exterior-painting'
     | '/services/interior-painting'
     | '/services/residential-painting'
+    | '/service-areas'
   id:
     | '__root__'
     | '/'
+    | '/service-areas/$area'
     | '/services/commercial-painting'
     | '/services/exterior-painting'
     | '/services/interior-painting'
     | '/services/residential-painting'
+    | '/service-areas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServiceAreasAreaRoute: typeof ServiceAreasAreaRoute
   ServicesCommercialPaintingRoute: typeof ServicesCommercialPaintingRoute
   ServicesExteriorPaintingRoute: typeof ServicesExteriorPaintingRoute
   ServicesInteriorPaintingRoute: typeof ServicesInteriorPaintingRoute
   ServicesResidentialPaintingRoute: typeof ServicesResidentialPaintingRoute
+  ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,6 +132,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/': {
+      id: '/service-areas/'
+      path: '/service-areas'
+      fullPath: '/service-areas/'
+      preLoaderRoute: typeof ServiceAreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/$area': {
+      id: '/service-areas/$area'
+      path: '/service-areas/$area'
+      fullPath: '/service-areas/$area'
+      preLoaderRoute: typeof ServiceAreasAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/commercial-painting': {
@@ -141,10 +181,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServiceAreasAreaRoute: ServiceAreasAreaRoute,
   ServicesCommercialPaintingRoute: ServicesCommercialPaintingRoute,
   ServicesExteriorPaintingRoute: ServicesExteriorPaintingRoute,
   ServicesInteriorPaintingRoute: ServicesInteriorPaintingRoute,
   ServicesResidentialPaintingRoute: ServicesResidentialPaintingRoute,
+  ServiceAreasIndexRoute: ServiceAreasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

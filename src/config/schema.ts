@@ -126,6 +126,10 @@ export const siteConfigSchema = z.object({
     })
     .default({}),
 
+  // Service area pages that the owner has confirmed. Pages not listed here are
+  // unpublished: 404 in production, no sitemap entry, no links.
+  areaPages: z.object({ published: z.array(z.string()).default([]) }).default({ published: [] }),
+
   seo: z
     .object({
       // Production URL with no trailing slash, e.g. "https://example.com"

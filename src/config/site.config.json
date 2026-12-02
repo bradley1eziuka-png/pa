@@ -67,5 +67,8 @@
     "description": "Painting P.A. offers residential and commercial painting in Pittsburgh and Allegheny County. 10+ years of experience, insured, MBE certified. Free estimates.",
     "ogImage": "/og-image.jpg",
     "locale": "en_US"
+  },
+  "areaPages": {
+    "published": ["allegheny-county"]
   }
 }

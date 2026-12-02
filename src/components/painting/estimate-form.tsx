@@ -21,7 +21,17 @@ const EMPTY: Values = { name: "", phone: "", email: "", service: "", location: "
 
 // Premium white estimate form card. Used in the hero on the homepage.
 // Delivery is handled by src/lib/form-submit.ts (Formspree). The success state only appears after the provider confirms receipt.
-export function EstimateFormCard({ id, className }: { id?: string; className?: string }) {
+export function EstimateFormCard({
+  id,
+  className,
+  source = "Homepage estimate form",
+  serviceArea,
+}: {
+  id?: string;
+  className?: string;
+  source?: string;
+  serviceArea?: string;
+}) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -48,7 +58,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     e.preventDefault();
     if (!validate()) return;
     setStatus("submitting");
-    const result = await submitEstimate(values, honeypot);
+    const result = await submitEstimate(values, honeypot, source, serviceArea);
     if (result.status === "success") {
       setStatus("success");
       setValues(EMPTY);

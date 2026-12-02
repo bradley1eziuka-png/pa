@@ -10,12 +10,15 @@ import {
   COPY,
 } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
+import { PUBLISHED_AREAS } from "@/lib/service-areas";
 import { Logo } from "./logo";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/#top" },
   { label: "Our Work", href: "/#our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
+  { label: "Service Areas", href: "/service-areas" },
+  ...PUBLISHED_AREAS.map((a) => ({ label: a.name, href: a.path })),
   { label: "Contact", href: "/#contact" },
 ];
 

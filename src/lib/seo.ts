@@ -8,6 +8,7 @@ import { DEFAULT_CONTENT } from "@/config/defaults";
 import { siteConfig } from "@/config";
 import { BUSINESS_NAME, BUSINESS_PHONE, LOCATION_LABEL, SITE_URL } from "./site-config";
 import { SERVICE_LIST, type ServiceConfig } from "./services-data";
+import type { AreaConfig } from "./service-areas";
 
 const { business, seo } = siteConfig;
 
@@ -36,12 +37,14 @@ export function pageHead({
   path,
   image,
   jsonLd,
+  noindex,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
-  jsonLd?: string;
+  jsonLd?: string | string[];
+  noindex?: boolean;
 }) {
   const ogImage = absolute(seo.ogImage || image || "/og-image.jpg");
   const url = SITE_URL ? `${SITE_URL}${path}` : "";
@@ -50,6 +53,7 @@ export function pageHead({
       { title },
       { name: "description", content: description },
       ...ROBOTS_META,
+      ...(noindex && INDEXABLE ? [{ name: "robots", content: "noindex, nofollow" }] : []),
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: ogImage },
@@ -67,7 +71,14 @@ export function pageHead({
       { name: "twitter:image", content: ogImage },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
-    ...(jsonLd ? { scripts: [{ type: "application/ld+json", children: jsonLd }] } : {}),
+    ...(jsonLd
+      ? {
+          scripts: (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((children) => ({
+            type: "application/ld+json",
+            children,
+          })),
+        }
+      : {}),
   };
 }
 
@@ -147,5 +158,39 @@ export function serviceJsonLd(service: ServiceConfig) {
       "@type": name.toLowerCase().includes("county") ? "AdministrativeArea" : "City",
       name,
     })),
+  });
+}
+
+// Breadcrumb trail. Paths are site-relative; URLs are absolute when the
+// production domain is configured.
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absolute(item.path),
+    })),
+  });
+}
+
+// Service-area structured data: the existing business entity provides a
+// painting service in the named area. No new business entities or physical
+// locations are created.
+export function areaServiceJsonLd(area: AreaConfig) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Painting services in ${area.name}, PA`,
+    serviceType: "Painting",
+    description: area.metaDescription,
+    ...(SITE_URL && { url: `${SITE_URL}${area.path}` }),
+    provider: { "@id": BUSINESS_ID() },
+    areaServed: {
+      "@type": area.type === "county" ? "AdministrativeArea" : "City",
+      name: `${area.name}, PA`,
+    },
   });
 }

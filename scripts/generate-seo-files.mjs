@@ -34,7 +34,23 @@ const SERVICE_PATHS = {
   interior: "interior-painting",
   exterior: "exterior-painting",
 };
-const paths = ["/", ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`)];
+// Service area pages: the directory plus only the areas the owner has
+// confirmed (areaPages.published). Unpublished pages return 404 and stay out.
+const KNOWN_AREAS = [
+  "allegheny-county",
+  "mount-lebanon",
+  "bethel-park",
+  "upper-st-clair",
+  "monroeville",
+  "sewickley",
+];
+const publishedAreas = (config.areaPages?.published ?? []).filter((s) => KNOWN_AREAS.includes(s));
+const paths = [
+  "/",
+  ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`),
+  "/service-areas",
+  ...publishedAreas.map((s) => `/service-areas/${s}`),
+];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join("\n")}

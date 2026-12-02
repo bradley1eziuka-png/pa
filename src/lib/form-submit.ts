@@ -30,6 +30,7 @@ export async function submitEstimate(
   values: EstimateValues,
   honeypot: string,
   source = "Homepage estimate form",
+  serviceArea = "",
 ): Promise<SubmitResult> {
   if (honeypot) return { status: "error" }; // bot filled the hidden field
 
@@ -48,6 +49,7 @@ export async function submitEstimate(
         location: values.location.trim(),
         message: values.details.trim(),
         form_source: source,
+        ...(serviceArea ? { service_area: serviceArea } : {}),
         page,
       }),
     });

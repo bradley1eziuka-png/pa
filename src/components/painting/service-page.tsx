@@ -93,6 +93,13 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   </a>
                 </span>
               ))}
+              . We serve Pittsburgh and all of{" "}
+              <a
+                href="/service-areas/allegheny-county"
+                className="font-semibold text-primary underline decoration-accent/60 underline-offset-4 hover:text-gold-text"
+              >
+                Allegheny County
+              </a>
               .
             </p>
             <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">

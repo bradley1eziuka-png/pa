@@ -36,6 +36,23 @@ export function ServiceArea() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-base text-muted-foreground">
+          Learn more about{" "}
+          <a
+            href="/service-areas/allegheny-county"
+            className="font-semibold text-primary underline decoration-accent/60 underline-offset-4 hover:text-gold-text"
+          >
+            painting in Allegheny County
+          </a>{" "}
+          or browse all{" "}
+          <a
+            href="/service-areas"
+            className="font-semibold text-primary underline decoration-accent/60 underline-offset-4 hover:text-gold-text"
+          >
+            service areas
+          </a>
+          .
+        </p>
         <div className="mt-8">
           <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
             Get a Free Estimate

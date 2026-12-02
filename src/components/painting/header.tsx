@@ -4,6 +4,7 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
+import { PUBLISHED_AREAS } from "@/lib/service-areas";
 import { ctaButton } from "./buttons";
 import { Logo } from "./logo";
 
@@ -20,6 +21,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [areasOpen, setAreasOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,9 +43,13 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        solid
-          ? "bg-background/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.2)] backdrop-blur-md"
-          : "bg-transparent",
+        // backdrop-blur creates a containing block that collapses the fixed mobile
+        // drawer to the header's height, so it is dropped while the menu is open.
+        open
+          ? "bg-background"
+          : solid
+            ? "bg-background/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.2)] backdrop-blur-md"
+            : "bg-transparent",
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6">
@@ -83,6 +89,39 @@ export function Header() {
                     className="block rounded-lg px-4 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-gold-text"
                   >
                     {service.title}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Service Areas dropdown — desktop */}
+          <div className="group relative">
+            <button
+              type="button"
+              className={cn(
+                "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent",
+                solid ? "text-foreground/80" : "text-white/90",
+              )}
+            >
+              Service Areas
+              <ChevronDown className="size-4 transition-transform duration-200 group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+              <div className="rounded-2xl border border-border bg-card p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.3)]">
+                <a
+                  href="/service-areas"
+                  className="block rounded-lg px-4 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-gold-text"
+                >
+                  All Service Areas
+                </a>
+                {PUBLISHED_AREAS.map((area) => (
+                  <a
+                    key={area.slug}
+                    href={area.path}
+                    className="block rounded-lg px-4 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-gold-text"
+                  >
+                    {area.name}
                   </a>
                 ))}
               </div>
@@ -191,6 +230,51 @@ export function Header() {
                         className="block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-gold-text"
                       >
                         {service.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Service Areas dropdown — mobile (expandable) */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setAreasOpen((v) => !v)}
+                  className="flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-base font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
+                  aria-expanded={areasOpen}
+                >
+                  Service Areas
+                  <ChevronDown
+                    className={cn(
+                      "size-5 transition-transform duration-200",
+                      areasOpen && "rotate-180",
+                    )}
+                  />
+                </button>
+                {areasOpen && (
+                  <div className="ml-3 mt-1 space-y-1 border-l border-border pl-3">
+                    <a
+                      href="/service-areas"
+                      onClick={() => {
+                        setAreasOpen(false);
+                        setOpen(false);
+                      }}
+                      className="block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-gold-text"
+                    >
+                      All Service Areas
+                    </a>
+                    {PUBLISHED_AREAS.map((area) => (
+                      <a
+                        key={area.slug}
+                        href={area.path}
+                        onClick={() => {
+                          setAreasOpen(false);
+                          setOpen(false);
+                        }}
+                        className="block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-gold-text"
+                      >
+                        {area.name}
                       </a>
                     ))}
                   </div>
