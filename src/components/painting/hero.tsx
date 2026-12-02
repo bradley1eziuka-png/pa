@@ -11,39 +11,26 @@ const TRUST = ["10+ Years of Experience", "MBE Certified", "Insured", "Free Esti
 // estimate form card on the right. Sized to fit one desktop viewport,
 // including the fixed navigation. Stacks on mobile.
 export function Hero() {
-  const hero = PHOTOS.tealBedroom;
+  const hero = PHOTOS.porchFloor;
   return (
     <section
       id="top"
       className="relative isolate flex min-h-svh items-center overflow-hidden lg:h-svh lg:min-h-[640px]"
     >
       <div className="absolute inset-0 -z-10">
-        {/* Decorative background: phones get a portrait door photo, tablets a portrait crop of the teal wall, desktop the full teal photo. */}
-        <picture>
-          <source
-            media="(max-width: 767px)"
-            srcSet="/images/entry-doors-green-detail-744.webp"
-            sizes="100vw"
-          />
-          <source
-            media="(max-width: 1023px)"
-            srcSet="/images/hero-teal-bedroom-mobile-480.webp 480w, /images/hero-teal-bedroom-mobile-720.webp 720w"
-            sizes="100vw"
-          />
-          <img
-            src={hero.src}
-            srcSet={hero.srcSet}
-            sizes="100vw"
-            width={hero.width}
-            height={hero.height}
-            alt=""
-            className="h-full w-full object-cover object-[50%_45%]"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="absolute inset-0 bg-linear-to-b from-primary/45 via-primary/10 to-primary/20" />
-        <div className="absolute inset-0 bg-linear-to-r from-primary/55 via-primary/20 to-primary/0" />
+        <img
+          src={hero.src}
+          srcSet={hero.srcSet}
+          sizes="100vw"
+          width={hero.width}
+          height={hero.height}
+          alt={hero.alt}
+          className="h-full w-full object-cover object-[35%_60%]"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/60 via-primary/35 to-primary/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-primary/75 via-primary/35 to-primary/0" />
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-28 lg:pb-8 lg:pt-24">
