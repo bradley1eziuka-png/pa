@@ -6,6 +6,7 @@ import { Services } from "@/components/painting/services";
 import { WhyChooseUs } from "@/components/painting/why-choose-us";
 import { Gallery } from "@/components/painting/gallery";
 import { Process } from "@/components/painting/process";
+import { ServiceArea } from "@/components/painting/service-area";
 import { Trust } from "@/components/painting/trust";
 import { Faq } from "@/components/painting/faq";
 import { FinalCta } from "@/components/painting/final-cta";
@@ -26,6 +27,7 @@ function Index() {
       <WhyChooseUs />
       <Gallery />
       <Process />
+      <ServiceArea />
       <Trust />
       <Testimonials />
       <Faq />

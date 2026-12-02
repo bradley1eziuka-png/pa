@@ -17,10 +17,10 @@ export const DEFAULT_CONTENT = {
     title: "Built on Craftsmanship. Driven by Quality.",
     // Paragraphs are separated by a blank line.
     body: [
-      "Founded in 2022 by Quinzale Taylor, Painting P.A. was established to bring a higher standard of craftsmanship to residential and commercial painting throughout Pittsburgh and Allegheny County.",
-      "With over 10 years of industry experience, Quinzale recognized a need for highly skilled painters who take pride in the details. His experience improving and correcting workmanship on new construction projects helped shape his commitment to proper preparation, precision, and professional results.",
-      "Painting P.A. was built on the belief that customers should not have to choose between fair pricing and quality workmanship. Whether transforming a home or improving a commercial property, the company approaches each project with attention to detail and a commitment to doing the job right.",
-      "As an insured, MBE-certified painting company, Painting P.A. is committed to providing professional service and quality craftsmanship.",
+      "Quinzale Taylor founded Painting P.A. in 2022 to bring a higher standard of craftsmanship to residential and commercial painting throughout Pittsburgh and Allegheny County. The company is new, but his experience in the trade is not: he has more than 10 years of industry experience.",
+      "Quinzale's experience improving and correcting workmanship on new construction projects shaped his commitment to proper preparation: scraping, patching, drywall repair, sanding, and priming before paint goes on.",
+      "Painting P.A. was built on the belief that customers should not have to choose between fair pricing and quality workmanship. Whether refreshing a home or improving a commercial property, each project gets attention to detail and a commitment to doing the job right.",
+      "Painting P.A. is insured and MBE certified, and every project begins with a free estimate.",
     ].join("\n\n"),
     badgeTitle: "Since 2022",
     badgeText: "10+ years of industry experience",
@@ -59,7 +59,7 @@ export const DEFAULT_CONTENT = {
   },
   seo: {
     description:
-      "Painting P.A. provides professional residential and commercial painting in Pittsburgh and Allegheny County. Insured, MBE certified, and offering free estimates.",
+      "Painting P.A. offers residential and commercial painting in Pittsburgh and Allegheny County. 10+ years of experience, insured, MBE certified. Free estimates.",
   },
 } as const;
 

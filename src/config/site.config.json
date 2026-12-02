@@ -13,10 +13,7 @@
       "state": "PA",
       "zip": ""
     },
-    "serviceAreas": [
-      "Pittsburgh, PA",
-      "Allegheny County, PA"
-    ],
+    "serviceAreas": ["Pittsburgh, PA", "Allegheny County, PA"],
     "hours": [
       {
         "days": "Monday–Friday",
@@ -25,13 +22,7 @@
     ],
     "schemaHours": [
       {
-        "days": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         "opens": "08:00",
         "closes": "17:00"
       }
@@ -56,12 +47,7 @@
     "images": {}
   },
   "services": {
-    "enabled": [
-      "commercial",
-      "residential",
-      "interior",
-      "exterior"
-    ],
+    "enabled": ["commercial", "residential", "interior", "exterior"],
     "overrides": {}
   },
   "content": {
@@ -76,9 +62,9 @@
     "testimonials": []
   },
   "seo": {
-    "siteUrl": "",
+    "siteUrl": "https://www.painting-pa.com",
     "title": "Painting Contractors in Pittsburgh, PA | Painting P.A.",
-    "description": "Painting P.A. provides professional residential and commercial painting in Pittsburgh and Allegheny County. Insured, MBE certified, and offering free estimates.",
+    "description": "Painting P.A. offers residential and commercial painting in Pittsburgh and Allegheny County. 10+ years of experience, insured, MBE certified. Free estimates.",
     "ogImage": "/og-image.jpg",
     "locale": "en_US"
   }

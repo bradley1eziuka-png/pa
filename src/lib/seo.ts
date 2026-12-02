@@ -7,9 +7,12 @@
 import { DEFAULT_CONTENT } from "@/config/defaults";
 import { siteConfig } from "@/config";
 import { BUSINESS_NAME, BUSINESS_PHONE, LOCATION_LABEL, SITE_URL } from "./site-config";
-import { SERVICE_LIST } from "./services-data";
+import { SERVICE_LIST, type ServiceConfig } from "./services-data";
 
 const { business, seo } = siteConfig;
+
+// One stable entity identifier shared by every page's structured data.
+const BUSINESS_ID = () => (SITE_URL ? `${SITE_URL}/#business` : "#business");
 
 // Indexing is allowed only once a production domain is configured.
 export const INDEXABLE = Boolean(SITE_URL);
@@ -32,14 +35,16 @@ export function pageHead({
   description,
   path,
   image,
+  jsonLd,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  jsonLd?: string;
 }) {
   const ogImage = absolute(seo.ogImage || image || "/og-image.jpg");
-  const url = SITE_URL ? `${SITE_URL}${path === "/" ? "" : path}` : "";
+  const url = SITE_URL ? `${SITE_URL}${path}` : "";
   return {
     meta: [
       { title },
@@ -62,6 +67,7 @@ export function pageHead({
       { name: "twitter:image", content: ogImage },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
+    ...(jsonLd ? { scripts: [{ type: "application/ld+json", children: jsonLd }] } : {}),
   };
 }
 
@@ -76,13 +82,14 @@ export function localBusinessJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HousePainter",
+    "@id": BUSINESS_ID(),
     name: BUSINESS_NAME,
     ...(business.legalName && { legalName: business.legalName }),
     description: HOME_DESCRIPTION,
     telephone: BUSINESS_PHONE,
     image: absolute("/og-image.jpg"),
     logo: absolute("/images/brand/painting-pa-logo.png"),
-    ...(SITE_URL && { url: SITE_URL }),
+    ...(SITE_URL && { url: `${SITE_URL}/` }),
     ...(business.email && { email: business.email }),
     ...(business.foundedYear && { foundingDate: business.foundedYear }),
     ...(business.owner && {
@@ -123,4 +130,22 @@ export function localBusinessJsonLd() {
     ...(sameAs.length > 0 && { sameAs }),
   };
   return JSON.stringify(data);
+}
+
+// Service structured data for a dedicated service page. Links back to the
+// business entity by @id and repeats only verified information.
+export function serviceJsonLd(service: ServiceConfig) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    ...(SITE_URL && { url: `${SITE_URL}${service.path}` }),
+    provider: { "@id": BUSINESS_ID() },
+    areaServed: business.serviceAreas.map((name) => ({
+      "@type": name.toLowerCase().includes("county") ? "AdministrativeArea" : "City",
+      name,
+    })),
+  });
 }

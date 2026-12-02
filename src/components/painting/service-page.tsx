@@ -6,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, LOCATION_LABEL } from "@/lib/site-config";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST, type ServiceConfig } from "@/lib/services-data";
 import { BeforeAfter } from "./before-after";
 import { SectionHeading } from "./section-heading";
@@ -39,11 +39,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             {service.eyebrow}
           </p>
           <h1 className="font-display text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {service.title}
-            {LOCATION_LABEL ? ` in ${LOCATION_LABEL}` : ""}
+            {service.h1}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-            {service.shortDescription}
+            {service.intro}
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
@@ -76,8 +75,25 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading align="left" eyebrow="The Service" title={service.explanation.title} />
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {service.explanation.body}
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {service.explanation.body.split("\n\n").map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+              {service.related.lead}{" "}
+              {service.related.links.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && " and "}
+                  <a
+                    href={l.href}
+                    className="font-semibold text-primary underline decoration-accent/60 underline-offset-4 hover:text-gold-text"
+                  >
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+              .
             </p>
             <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {service.capabilities.map((c) => (
@@ -214,7 +230,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           </div>
           {service.showBeforeAfter && <BeforeAfter />}
           <p className="mt-10 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            Project photos provided by Painting P.A.
+            Project photos supplied by owner Quinzale Taylor. Some predate the 2022 founding of
+            Painting P.A.
           </p>
         </div>
       </section>
@@ -285,8 +302,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             Ready to Start Your Painting Project?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-            Request a free estimate and tell us about your Pittsburgh-area home or commercial
-            property.
+            {service.ctaBody}
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/60">
+            After you request an estimate, Painting P.A. will contact you to talk through your
+            project and provide your estimate. There is no cost or obligation.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>

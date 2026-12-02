@@ -14,33 +14,37 @@ const REASONS = [
     icon: Clock,
     title: "Over 10 Years of Experience",
     description:
-      "Industry experience and skilled paint application across residential and commercial projects.",
+      "Owner Quinzale Taylor has more than 10 years of industry experience in residential and commercial painting. Painting P.A. was founded in 2022.",
   },
   {
     icon: Paintbrush,
     title: "Quality Workmanship",
-    description: "An emphasis on preparation, precision, and attention to detail.",
+    description:
+      "Owner Quinzale Taylor has experience correcting workmanship problems on new construction projects, which is why preparation comes first: scraping, patching, sanding, and priming before paint goes on.",
   },
   {
     icon: Handshake,
     title: "MBE Certified",
-    description: "A Minority Business Enterprise serving residential and commercial customers.",
+    description:
+      "Painting P.A. is a Minority Business Enterprise (MBE) certified company, relevant to commercial property owners and organizations that want to work with minority-owned businesses.",
   },
   {
     icon: ShieldCheck,
-    title: "Fully Insured",
-    description: "Professional painting services backed by business insurance.",
+    title: "Insured",
+    description:
+      "Painting P.A. is an insured business, serving both homeowners and commercial property owners.",
   },
   {
     icon: BadgeDollarSign,
     title: "Fair Pricing",
-    description: "Professional craftsmanship without unnecessary costs.",
+    description:
+      "Skilled craftsmanship and attention to detail at a fair price, without unnecessary costs.",
   },
   {
     icon: ClipboardList,
     title: "Free Estimates",
     description:
-      "An opportunity to discuss your project and receive an estimate before moving forward.",
+      "Tell us about your project by phone or online. We discuss the details, then provide a free estimate before any work moves forward.",
   },
 ];
 

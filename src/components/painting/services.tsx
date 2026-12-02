@@ -38,13 +38,13 @@ export function Services() {
                   {service.title}
                 </h3>
                 <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {service.shortDescription}
+                  {service.cardDescription}
                 </p>
                 <a
                   href={service.path}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-text transition-all hover:gap-2.5"
                 >
-                  Learn More<span className="sr-only"> about {service.title}</span>
+                  Learn about {service.title.toLowerCase()}
                   <ArrowRight className="size-4" />
                 </a>
               </div>
