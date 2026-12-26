@@ -113,16 +113,6 @@ export const siteConfigSchema = z.object({
       faqs: z.array(faq).optional(),
       footerBlurb: z.string().optional(),
       finalCta: z.object({ title: z.string().optional(), body: z.string().optional() }).default({}),
-      // Real customer reviews only. Empty array = the section is not rendered.
-      testimonials: z
-        .array(
-          z.object({
-            quote: z.string().min(1),
-            author: z.string().min(1),
-            detail: z.string().optional(),
-          }),
-        )
-        .default([]),
     })
     .default({}),
 

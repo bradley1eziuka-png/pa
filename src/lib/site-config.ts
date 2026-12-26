@@ -51,5 +51,4 @@ export const COPY = {
   faqs: content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs,
   footerBlurb: content.footerBlurb || DEFAULT_CONTENT.footerBlurb,
   finalCta: withDefaults(DEFAULT_CONTENT.finalCta, content.finalCta),
-  testimonials: content.testimonials,
 };

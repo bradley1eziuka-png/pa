@@ -4,6 +4,7 @@ import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { PHOTOS } from "@/lib/media";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
+import { ReviewBadge } from "./review-badge";
 
 const TRUST = ["10+ Years of Experience", "MBE Certified", "Insured", "Free Estimates"];
 
@@ -36,10 +37,12 @@ export function Hero() {
       <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-28 lg:pb-8 lg:pt-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div className="max-w-xl">
-            <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+            <p className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               {COPY.hero.eyebrow}
             </p>
+
+            <ReviewBadge />
 
             <h1 className="font-display text-balance text-[2.1rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[2.6rem] xl:text-[3rem]">
               {COPY.hero.headline}

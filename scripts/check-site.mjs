@@ -22,8 +22,6 @@ if (!cfg.business.social.google)
 notes.push(
   `service area pages published: ${(cfg.areaPages?.published ?? []).join(", ") || "none"} (add a slug to areaPages.published only after the owner confirms coverage)`,
 );
-if (cfg.content.testimonials.length === 0)
-  notes.push("no testimonials — reviews section is hidden (correct until real reviews exist)");
 
 // Template leftovers that must never ship.
 const FORBIDDEN = ["Your Painting Company", "(555) 555", "Illustrative examples"];
