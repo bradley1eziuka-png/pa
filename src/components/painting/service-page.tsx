@@ -11,6 +11,7 @@ import { SERVICE_LIST, type ServiceConfig } from "@/lib/services-data";
 import { BeforeAfter } from "./before-after";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 // Generates a complete service page from a single ServiceConfig so all four
 // service pages share one cohesive layout, voice, and visual system.
@@ -73,7 +74,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       {/* ── Explanation ──────────────────────────────────────────────── */}
       <section className="section-pad bg-background">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <Reveal>
             <SectionHeading align="left" eyebrow="The Service" title={service.explanation.title} />
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               {service.explanation.body.split("\n\n").map((para) => (
@@ -116,11 +117,14 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 <ArrowRight className="size-4" />
               </a>
             </div>
-          </div>
+          </Reveal>
           {(() => {
             const feature = service.gallery[1] ?? service.gallery[0];
             return (
-              <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
+              <Reveal
+                delay={120}
+                className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+              >
                 <img
                   src={feature!.src}
                   srcSet={feature!.srcSet}
@@ -132,7 +136,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   style={{ objectPosition: feature!.position }}
                   className="aspect-[4/3] w-full object-cover"
                 />
-              </div>
+              </Reveal>
             );
           })()}
         </div>
@@ -147,9 +151,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             description="Preparation, precision, and attention to detail on every project."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
-            {service.benefits.map((benefit) => (
-              <div
+            {service.benefits.map((benefit, i) => (
+              <Reveal
                 key={benefit.title}
+                delay={i * 100}
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_45px_-22px_rgba(0,0,0,0.25)]"
               >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
@@ -161,7 +166,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
                   {benefit.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -181,9 +186,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               aria-hidden
             />
             <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {service.process.map((step) => (
-                <div
+              {service.process.map((step, i) => (
+                <Reveal
                   key={step.number}
+                  delay={i * 120}
                   className="relative flex flex-col items-center text-center sm:items-start sm:text-left"
                 >
                   <span className="flex size-14 items-center justify-center rounded-full border-2 border-accent bg-background font-display text-xl font-semibold text-gold-text shadow-sm">
@@ -195,7 +201,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-muted-foreground">
                     {step.description}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -211,9 +217,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             description="Authentic project photos showing clean lines, smooth finishes, and careful preparation."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {service.gallery.map((item) => (
-              <figure
+            {service.gallery.map((item, i) => (
+              <Reveal
+                as="figure"
                 key={item.label}
+                delay={(i % 2) * 100}
                 className="group relative overflow-hidden rounded-2xl border border-border shadow-[0_2px_20px_-14px_rgba(0,0,0,0.18)]"
               >
                 <img
@@ -232,14 +240,17 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   <span className="h-px w-6 bg-accent" />
                   <span className="text-sm font-semibold tracking-wide">{item.label}</span>
                 </figcaption>
-              </figure>
+              </Reveal>
             ))}
           </div>
           {service.showBeforeAfter && <BeforeAfter />}
-          <p className="mt-10 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <Reveal
+            as="p"
+            className="mt-10 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+          >
             Project photos supplied by owner Quinzale Taylor. Some predate the 2022 founding of
             Painting P.A.
-          </p>
+          </Reveal>
         </div>
       </section>
 
@@ -253,18 +264,19 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           />
           <Accordion type="single" collapsible className="mt-12 space-y-4">
             {service.faqs.map((faq, i) => (
-              <AccordionItem
-                key={faq.q}
-                value={`item-${i}`}
-                className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
-              >
-                <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
+              <Reveal key={faq.q} delay={(i % 3) * 80}>
+                <AccordionItem
+                  value={`item-${i}`}
+                  className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
+                >
+                  <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </Reveal>
             ))}
           </Accordion>
         </div>
@@ -275,15 +287,17 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading eyebrow="More Services" title="Explore Our Other Painting Services" />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {SERVICE_LIST.filter((s) => s.slug !== service.slug).map((s) => (
-              <a
+            {SERVICE_LIST.filter((s) => s.slug !== service.slug).map((s, i) => (
+              <Reveal
+                as="a"
                 key={s.slug}
+                delay={i * 80}
                 href={s.path}
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-primary transition-colors hover:border-accent/60 hover:text-gold-text"
               >
                 {s.title}
                 <ArrowRight className="size-4" />
-              </a>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -304,7 +318,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           />
           <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/90 to-primary/75" />
         </div>
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
+        <Reveal className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Ready to Start Your Painting Project?
           </h2>
@@ -337,7 +351,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               {BUSINESS_PHONE}
             </a>
           </p>
-        </div>
+        </Reveal>
       </section>
     </>
   );

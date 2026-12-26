@@ -197,3 +197,24 @@ html {
 @utility section-pad {
   padding-block: clamp(4rem, 7vw, 7rem);
 }
+
+/* Scroll-reveal (see components/painting/reveal.tsx). Selectors are more
+   specific than utility classes so the reveal transition wins while it runs. */
+[data-reveal].reveal-hidden {
+  opacity: 0;
+  translate: 0 24px;
+}
+[data-reveal].reveal-run {
+  transition:
+    opacity 650ms ease-out var(--reveal-delay, 0ms),
+    translate 650ms ease-out var(--reveal-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-hidden {
+    opacity: 1;
+    translate: none;
+  }
+  [data-reveal].reveal-run {
+    transition: none;
+  }
+}

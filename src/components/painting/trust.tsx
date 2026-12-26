@@ -4,12 +4,13 @@ import { COPY } from "@/lib/site-config";
 import { PHOTOS } from "@/lib/media";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 export function Trust() {
   return (
     <section id="about" className="section-pad scroll-mt-24 bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <div className="relative">
+        <Reveal className="relative">
           <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
             <img
               src={PHOTOS.entryDoorsDetail.src}
@@ -28,9 +29,9 @@ export function Trust() {
             </p>
             <p className="mt-1 text-sm text-white/80">{COPY.about.badgeText}</p>
           </div>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={120}>
           <SectionHeading align="left" eyebrow={COPY.about.eyebrow} title={COPY.about.title} />
           <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {COPY.about.body.split("\n\n").map((para) => (
@@ -43,7 +44,7 @@ export function Trust() {
               <ArrowRight className="size-4" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

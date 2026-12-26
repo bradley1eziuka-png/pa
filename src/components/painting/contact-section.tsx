@@ -9,6 +9,7 @@ import {
 } from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 // The homepage "Contact" section — a confident call-to-call block that points
 // to the estimate form in the hero. The form itself lives in the hero so the
@@ -23,7 +24,10 @@ export function ContactSection() {
           description="Request a free estimate or reach us directly. We serve Pittsburgh and Allegheny County, PA."
         />
 
-        <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-border bg-secondary/50 p-8 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]">
+        <Reveal
+          delay={100}
+          className="mx-auto mt-10 max-w-lg rounded-2xl border border-border bg-secondary/50 p-8 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+        >
           <p className="text-sm font-medium uppercase tracking-[0.16em] text-muted-foreground">
             Call Now
           </p>
@@ -55,9 +59,12 @@ export function ContactSection() {
               {LOCATION_LABEL} · Serving Allegheny County
             </li>
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Reveal
+          delay={200}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
             Get a Free Estimate
             <ArrowRight className="size-4" />
@@ -66,7 +73,7 @@ export function ContactSection() {
             <Phone className="size-4" />
             Call Now
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

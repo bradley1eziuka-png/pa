@@ -5,6 +5,7 @@ import { SERVICE_LIST } from "@/lib/services-data";
 import { PUBLISHED_AREAS } from "@/lib/service-areas";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 // /service-areas directory. Lists only published (owner-confirmed) areas.
 export function AreasDirectory() {
@@ -43,7 +44,8 @@ export function AreasDirectory() {
         <div className="mx-auto max-w-5xl px-6">
           <SectionHeading eyebrow="Where We Work" title="Where Painting P.A. Serves" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <a
+            <Reveal
+              as="a"
               href="/"
               className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all hover:-translate-y-1 hover:border-accent/50"
             >
@@ -59,10 +61,12 @@ export function AreasDirectory() {
                 Painting in Pittsburgh
                 <ArrowRight className="size-4" />
               </span>
-            </a>
-            {PUBLISHED_AREAS.map((area) => (
-              <a
+            </Reveal>
+            {PUBLISHED_AREAS.map((area, i) => (
+              <Reveal
+                as="a"
                 key={area.slug}
+                delay={((i + 1) % 2) * 100}
                 href={area.path}
                 className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all hover:-translate-y-1 hover:border-accent/50"
               >
@@ -79,16 +83,19 @@ export function AreasDirectory() {
                   Painting in {area.name}
                   <ArrowRight className="size-4" />
                 </span>
-              </a>
+              </Reveal>
             ))}
           </div>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          <Reveal
+            as="p"
+            className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground"
+          >
             Not sure whether your property is in our service area? Call{" "}
             <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary underline">
               {BUSINESS_PHONE}
             </a>{" "}
             or send an estimate request and we&apos;ll let you know.
-          </p>
+          </Reveal>
         </div>
       </section>
 
@@ -96,8 +103,8 @@ export function AreasDirectory() {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading eyebrow="Services" title="Painting Services We Offer" />
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {SERVICE_LIST.map((s) => (
-              <li key={s.slug}>
+            {SERVICE_LIST.map((s, i) => (
+              <Reveal as="li" key={s.slug} delay={i * 80}>
                 <a
                   href={s.path}
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-primary transition-colors hover:border-accent/60 hover:text-gold-text"
@@ -105,7 +112,7 @@ export function AreasDirectory() {
                   {s.title}
                   <ArrowRight className="size-4" />
                 </a>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

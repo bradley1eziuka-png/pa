@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { GOOGLE_REVIEWS_URL, REVIEWS, REVIEW_COUNT, REVIEW_RATING, initials } from "@/lib/reviews";
 import { GoogleG, Stars } from "./google-bits";
 import { SectionHeading } from "./section-heading";
+import { Reveal } from "./reveal";
 
 const AVATAR_BG = ["bg-primary", "bg-[#8A6118]", "bg-[#1d4f7a]", "bg-[#2f6b4f]", "bg-[#6a3d5e]"];
 
@@ -52,8 +53,9 @@ export function Testimonials() {
           )}
         </p>
 
-        <div
+        <Reveal
           className="relative mt-12"
+          delay={100}
           role="region"
           aria-roledescription="carousel"
           aria-label="Customer reviews"
@@ -142,7 +144,7 @@ export function Testimonials() {
               </button>
             </>
           )}
-        </div>
+        </Reveal>
 
         {max > 0 && (
           <div className="mt-8 flex items-center justify-center gap-2">

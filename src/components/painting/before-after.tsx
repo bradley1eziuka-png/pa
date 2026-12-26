@@ -1,4 +1,5 @@
 import { BEFORE_AFTER, type BeforeAfterPair } from "@/lib/media";
+import { Reveal } from "./reveal";
 
 function Frame({ photo, tag }: { photo: BeforeAfterPair["before"]; tag: "Before" | "After" }) {
   return (
@@ -28,7 +29,7 @@ function Frame({ photo, tag }: { photo: BeforeAfterPair["before"]; tag: "Before"
 // Before-and-after comparison, shown only for pairs verified in media.ts.
 export function BeforeAfter() {
   return (
-    <div className="mt-16 space-y-12">
+    <Reveal className="mt-16 space-y-12">
       {BEFORE_AFTER.map((pair) => (
         <div key={pair.title} className="mx-auto max-w-3xl">
           <h3 className="text-center font-display text-xl font-semibold tracking-tight text-primary">
@@ -43,6 +44,6 @@ export function BeforeAfter() {
           </p>
         </div>
       ))}
-    </div>
+    </Reveal>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { PHOTOS } from "@/lib/media";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 export function FinalCta() {
   return (
@@ -20,7 +21,7 @@ export function FinalCta() {
         <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/90 to-primary/75" />
       </div>
 
-      <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
+      <Reveal className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
         <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
           {COPY.finalCta.title}
         </h2>
@@ -51,7 +52,7 @@ export function FinalCta() {
             {BUSINESS_PHONE}
           </a>
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }

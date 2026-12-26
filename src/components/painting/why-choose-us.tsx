@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
+import { Reveal } from "./reveal";
 
 const REASONS = [
   {
@@ -59,11 +60,12 @@ export function WhyChooseUs() {
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {REASONS.map((reason) => {
+          {REASONS.map((reason, i) => {
             const Icon = reason.icon;
             return (
-              <div
+              <Reveal
                 key={reason.title}
+                delay={(i % 3) * 100}
                 className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_45px_-22px_rgba(0,0,0,0.25)]"
               >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm transition-colors group-hover:bg-accent group-hover:text-primary">
@@ -75,7 +77,7 @@ export function WhyChooseUs() {
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
                   {reason.description}
                 </p>
-              </div>
+              </Reveal>
             );
           })}
         </div>

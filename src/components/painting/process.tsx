@@ -1,6 +1,7 @@
 import { SectionHeading } from "./section-heading";
 
 import { SHARED_PROCESS as STEPS } from "@/lib/services-data";
+import { Reveal } from "./reveal";
 
 export function Process() {
   return (
@@ -18,9 +19,10 @@ export function Process() {
             aria-hidden
           />
           <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
-            {STEPS.map((step) => (
-              <div
+            {STEPS.map((step, i) => (
+              <Reveal
                 key={step.number}
+                delay={i * 120}
                 className="relative flex flex-col items-center text-center sm:items-start sm:text-left"
               >
                 <span className="flex size-14 items-center justify-center rounded-full border-2 border-accent bg-background font-display text-xl font-semibold text-gold-text shadow-sm">
@@ -32,7 +34,7 @@ export function Process() {
                 <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-muted-foreground">
                   {step.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

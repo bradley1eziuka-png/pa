@@ -1,6 +1,7 @@
 import { PHOTOS } from "@/lib/media";
 import { SectionHeading } from "./section-heading";
 import { BeforeAfter } from "./before-after";
+import { Reveal } from "./reveal";
 
 type Entry = {
   photo: (typeof PHOTOS)[keyof typeof PHOTOS];
@@ -75,9 +76,11 @@ export function Gallery() {
         />
 
         <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6">
-          {GALLERY.map(({ photo: item, caption, service, href }) => (
-            <figure
+          {GALLERY.map(({ photo: item, caption, service, href }, i) => (
+            <Reveal
+              as="figure"
               key={item.label}
+              delay={(i % 3) * 100}
               className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-border shadow-[0_2px_20px_-14px_rgba(0,0,0,0.18)]"
             >
               <img
@@ -104,16 +107,19 @@ export function Gallery() {
                   {service}
                 </a>
               </p>
-            </figure>
+            </Reveal>
           ))}
         </div>
 
         <BeforeAfter />
 
-        <p className="mt-12 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        <Reveal
+          as="p"
+          className="mt-12 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+        >
           Project photos supplied by owner Quinzale Taylor. Some predate the 2022 founding of
           Painting P.A.
-        </p>
+        </Reveal>
       </div>
     </section>
   );

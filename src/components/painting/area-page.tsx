@@ -12,6 +12,7 @@ import { PUBLISHED_AREAS, type AreaConfig } from "@/lib/service-areas";
 import { EstimateFormCard } from "./estimate-form";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { Reveal } from "./reveal";
 
 // Service area landing page. Uses the same section patterns as the service
 // pages so it reads as part of the same site. The estimate form below posts to
@@ -77,8 +78,10 @@ export function AreaPage({ area }: { area: AreaConfig }) {
             {area.sections.map((s, i) => {
               const service = SERVICES[s.key];
               return (
-                <article
+                <Reveal
+                  as="article"
                   key={s.key}
+                  delay={i === 0 ? 0 : ((i - 1) % 2) * 100}
                   className={
                     "flex flex-col rounded-2xl border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] " +
                     (i === 0 ? "border-accent/50 md:col-span-2" : "border-border")
@@ -97,7 +100,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
                     Learn about {service.title.toLowerCase()}
                     <ArrowRight className="size-4" />
                   </a>
-                </article>
+                </Reveal>
               );
             })}
           </div>
@@ -107,7 +110,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
       {/* ── Preparation ──────────────────────────────────────────────── */}
       <section className="section-pad bg-secondary/40">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <Reveal>
             <SectionHeading align="left" eyebrow="Our Approach" title={area.prep.title} />
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               {area.prep.body}
@@ -120,8 +123,11 @@ export function AreaPage({ area }: { area: AreaConfig }) {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
+          </Reveal>
+          <Reveal
+            delay={120}
+            className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+          >
             <img
               src={area.gallery[0]!.src}
               srcSet={area.gallery[0]!.srcSet}
@@ -132,7 +138,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -146,9 +152,10 @@ export function AreaPage({ area }: { area: AreaConfig }) {
               (area.why.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")
             }
           >
-            {area.why.items.map((item) => (
-              <div
+            {area.why.items.map((item, i) => (
+              <Reveal
                 key={item.title}
+                delay={(i % 4) * 100}
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
               >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
@@ -160,7 +167,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
                 <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -175,9 +182,11 @@ export function AreaPage({ area }: { area: AreaConfig }) {
             description="Authentic project photos showing clean lines, smooth finishes, and careful preparation."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {area.gallery.map((item) => (
-              <figure
+            {area.gallery.map((item, i) => (
+              <Reveal
+                as="figure"
                 key={item.label}
+                delay={(i % 4) * 100}
                 className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-14px_rgba(0,0,0,0.18)]"
               >
                 <img
@@ -193,13 +202,16 @@ export function AreaPage({ area }: { area: AreaConfig }) {
                 <figcaption className="px-4 py-3 text-sm font-semibold text-primary">
                   {item.label}
                 </figcaption>
-              </figure>
+              </Reveal>
             ))}
           </div>
-          <p className="mt-10 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <Reveal
+            as="p"
+            className="mt-10 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+          >
             Project photos supplied by owner Quinzale Taylor. Some predate the 2022 founding of
             Painting P.A.
-          </p>
+          </Reveal>
         </div>
       </section>
 
@@ -213,18 +225,19 @@ export function AreaPage({ area }: { area: AreaConfig }) {
           />
           <Accordion type="single" collapsible className="mt-12 space-y-4">
             {area.faqs.map((faq, i) => (
-              <AccordionItem
-                key={faq.q}
-                value={`item-${i}`}
-                className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
-              >
-                <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
+              <Reveal key={faq.q} delay={(i % 3) * 80}>
+                <AccordionItem
+                  value={`item-${i}`}
+                  className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
+                >
+                  <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </Reveal>
             ))}
           </Accordion>
         </div>
@@ -235,15 +248,17 @@ export function AreaPage({ area }: { area: AreaConfig }) {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading eyebrow="Explore" title="Our Painting Services" />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {Object.values(SERVICES).map((s) => (
-              <a
+            {Object.values(SERVICES).map((s, i) => (
+              <Reveal
+                as="a"
                 key={s.slug}
+                delay={i * 80}
                 href={s.path}
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-primary transition-colors hover:border-accent/60 hover:text-gold-text"
               >
                 {s.title}
                 <ArrowRight className="size-4" />
-              </a>
+              </Reveal>
             ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
@@ -278,7 +293,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
       {/* ── Closing CTA with estimate form ───────────────────────────── */}
       <section className="relative isolate overflow-hidden bg-primary">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <div className="text-center lg:text-left">
+          <Reveal className="text-center lg:text-left">
             <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               Request a Free Painting Estimate
             </h2>
@@ -294,7 +309,7 @@ export function AreaPage({ area }: { area: AreaConfig }) {
               <Phone className="size-4" />
               Call {BUSINESS_PHONE}
             </a>
-          </div>
+          </Reveal>
           <EstimateFormCard
             id="estimate"
             className="scroll-mt-28"
